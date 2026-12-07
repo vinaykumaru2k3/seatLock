@@ -1,0 +1,44 @@
+# Private project notes — not meant for the repo
+Spec.md
+
+# Build output
+target/
+build/
+out/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Maven / Gradle
+.mvn/
+!**/.mvn/wrapper/maven-wrapper.properties
+.gradle/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Env / secrets
+.env
+.env.*
+*.pem
+*.key
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# Docker volumes / local data
+docker/data/
+pgdata/

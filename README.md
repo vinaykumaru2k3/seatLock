@@ -1,0 +1,63 @@
+# Booking Engine
+
+A ticket-booking backend built to prove correctness under concurrent load: no
+double-booked seat, no duplicate charge, no lost event. It's a modular monolith in
+Java and Spring Boot, backed by PostgreSQL, Redis, and a message broker — not a demo
+CRUD app. There is no required frontend; Swagger UI and a load-test script are the
+interface.
+
+## Status
+
+**Planning / documentation phase — no application code yet.** The design is locked
+down before any code is written, per the build order below. This README will grow a
+"how to run" and a dated results table as each phase lands.
+
+| Phase | Goal | Status |
+| --- | --- | --- |
+| 0. Design | Spec, architecture diagram, prerequisites | ✅ Done |
+| 1. Foundation | Skeleton, schema, catalogue APIs, auth, Docker Compose, CI | ⬜ Not started |
+| 2. Correct booking core | Holds, confirm, cancel, locking, state machine | ⬜ Not started |
+| 3. Holds and caching | Expiry sweeper, Redis cache, fallback | ⬜ Not started |
+| 4. Reliability | Idempotency, mock payment, retries, reconciliation | ⬜ Not started |
+| 5. Events | Outbox, publisher, broker, notification consumer | ⬜ Not started |
+| 6. Protection | Rate limiting, security hardening, audit logging | ⬜ Not started |
+| 7. Operability | Metrics, dashboard, health checks, load tests | ⬜ Not started |
+| 8. Ship | Cloud deployment, docs, decision records, 100x notes | ⬜ Not started |
+
+Phases 1–4 are the minimum worth showing on a resume; 5–8 raise it from good to strong.
+
+## Documentation
+
+- [`docs/architecture.md`](docs/architecture.md) — high-level component diagram
+  (modules + backing services) and a sequence diagram of the booking flow
+  (hold → confirm → payment → outbox → notification).
+- [`docs/prerequisites.md`](docs/prerequisites.md) — everything needed to build this,
+  phase by phase: tooling, accounts, and a running checklist.
+- `docs/decisions/` — one short decision record per major choice (locking approach,
+  isolation level, outbox vs. direct publish, broker choice, cache invalidation).
+  Added as each decision is made.
+- `docs/load-test-results.md` — dated tables of measured throughput and latency.
+  Added once load tests exist.
+
+## Architecture at a glance
+
+Five modules behind strict boundaries — `catalog`, `booking`, `payment`, `events`,
+`platform` — in one Spring Boot deployable. PostgreSQL is the source of truth for
+every write; Redis is disposable and only ever speeds things up; domain events leave
+through a transactional outbox so a notification never fires for a booking that
+didn't commit. Full diagrams in [`docs/architecture.md`](docs/architecture.md).
+
+## How to run
+
+Not yet — this lands with Phase 1 (`docker compose up` bringing up the full stack).
+
+## Results
+
+Not yet — load-test numbers land with Phase 7, replacing any estimated figures.
+
+## Tech stack
+
+Java 21 · Spring Boot 3 · PostgreSQL · Redis · Kafka (or a lighter broker) ·
+Liquibase · Resilience4j · Spring Security (JWT) · springdoc OpenAPI · Testcontainers ·
+Micrometer/Prometheus/Grafana · k6 · Docker/Docker Compose · GitHub Actions ·
+Google Cloud Run + Cloud SQL
