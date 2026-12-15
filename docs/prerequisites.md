@@ -45,7 +45,7 @@ Covers: project skeleton, schema, catalogue APIs, authentication, Docker Compose
 
 | Need | Notes |
 | --- | --- |
-| Spring Initializr output or manual `pom.xml`/`build.gradle` | Spring Boot 3.x, Java 21 |
+| Spring Initializr output or manual `pom.xml`/`build.gradle` | Spring Boot 4.1.x, Java 21 |
 | PostgreSQL image | via Docker Compose — no local install needed |
 | Liquibase | dependency only; no separate install |
 | Spring Security + JWT library | e.g. `io.jsonwebtoken` (jjwt) or Spring's own OAuth2 resource server support |

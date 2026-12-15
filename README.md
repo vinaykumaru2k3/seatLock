@@ -8,14 +8,14 @@ interface.
 
 ## Status
 
-**Planning / documentation phase — no application code yet.** The design is locked
-down before any code is written, per the build order below. This README will grow a
+**Phase 1 in progress.** The project skeleton is in place: the application starts and
+its test passes, but there are no endpoints yet. This README will grow a
 "how to run" and a dated results table as each phase lands.
 
 | Phase | Goal | Status |
 | --- | --- | --- |
 | 0. Design | Spec, architecture diagram, prerequisites | ✅ Done |
-| 1. Foundation | Skeleton, schema, catalogue APIs, auth, Docker Compose, CI | ⬜ Not started |
+| 1. Foundation | Skeleton, schema, catalogue APIs, auth, Docker Compose, CI | 🟨 In progress |
 | 2. Correct booking core | Holds, confirm, cancel, locking, state machine | ⬜ Not started |
 | 3. Holds and caching | Expiry sweeper, Redis cache, fallback | ⬜ Not started |
 | 4. Reliability | Idempotency, mock payment, retries, reconciliation | ⬜ Not started |
@@ -49,7 +49,15 @@ didn't commit. Full diagrams in [`docs/architecture.md`](docs/architecture.md).
 
 ## How to run
 
-Not yet — this lands with Phase 1 (`docker compose up` bringing up the full stack).
+Requires JDK 21.
+
+```bash
+./mvnw verify             # build and test
+./mvnw spring-boot:run    # start on http://localhost:8080
+```
+
+There are no endpoints yet, so a 404 is expected. `docker compose up` for the full
+stack lands later in Phase 1.
 
 ## Results
 
@@ -57,7 +65,7 @@ Not yet — load-test numbers land with Phase 7, replacing any estimated figures
 
 ## Tech stack
 
-Java 21 · Spring Boot 3 · PostgreSQL · Redis · Kafka (or a lighter broker) ·
+Java 21 · Spring Boot 4 · PostgreSQL · Redis · Kafka (or a lighter broker) ·
 Liquibase · Resilience4j · Spring Security (JWT) · springdoc OpenAPI · Testcontainers ·
 Micrometer/Prometheus/Grafana · k6 · Docker/Docker Compose · GitHub Actions ·
 Google Cloud Run + Cloud SQL
