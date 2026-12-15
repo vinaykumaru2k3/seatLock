@@ -1,0 +1,3 @@
+# The Unix wrapper script must keep LF endings or it fails on Linux CI
+mvnw text eol=lf
+*.cmd text eol=crlf

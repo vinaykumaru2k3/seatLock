@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: seatlock
+  # Temporary: there is no database until Module 1.2. Delete this block when
+  # adding the datasource, or JPA and Liquibase will silently stay switched off.
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration

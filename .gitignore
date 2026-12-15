@@ -10,8 +10,8 @@ out/
 !.mvn/wrapper/maven-wrapper.jar
 
 # Maven / Gradle
-.mvn/
-!**/.mvn/wrapper/maven-wrapper.properties
+.mvn/*
+!.mvn/wrapper/
 .gradle/
 
 # IDE
