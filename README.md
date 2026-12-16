@@ -49,14 +49,15 @@ didn't commit. Full diagrams in [`docs/architecture.md`](docs/architecture.md).
 
 ## How to run
 
-Requires JDK 21 and Docker. Start PostgreSQL first; the build's test needs it too:
+Requires JDK 21 and Docker. Start PostgreSQL before running the application:
 
 ```bash
 docker run -d --name seatlock-postgres -e POSTGRES_DB=seatlock -e POSTGRES_USER=seatlock -e POSTGRES_PASSWORD=seatlock -p 5432:5432 -v seatlock-pgdata:/var/lib/postgresql/data postgres:17-bookworm
 ```
 
 That creates the container once. Later, use `docker start seatlock-postgres`. The
-credentials are for local development only.
+credentials are for local development only. The tests don't use this database: they
+start a temporary PostgreSQL of their own, so they only need Docker to be running.
 
 ```bash
 ./mvnw verify             # build and test
