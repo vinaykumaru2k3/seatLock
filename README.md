@@ -8,9 +8,9 @@ interface.
 
 ## Status
 
-**Phase 1 in progress.** The project skeleton is in place: the application starts and
-its test passes, but there are no endpoints yet. This README will grow a
-"how to run" and a dated results table as each phase lands.
+**Phase 1 in progress.** The application starts, connects to PostgreSQL, and creates the
+`venues`, `events` and `seats` tables through Liquibase. There are no endpoints yet.
+This README will grow a dated results table as each phase lands.
 
 | Phase | Goal | Status |
 | --- | --- | --- |
@@ -49,14 +49,22 @@ didn't commit. Full diagrams in [`docs/architecture.md`](docs/architecture.md).
 
 ## How to run
 
-Requires JDK 21.
+Requires JDK 21 and Docker. Start PostgreSQL first; the build's test needs it too:
+
+```bash
+docker run -d --name seatlock-postgres -e POSTGRES_DB=seatlock -e POSTGRES_USER=seatlock -e POSTGRES_PASSWORD=seatlock -p 5432:5432 -v seatlock-pgdata:/var/lib/postgresql/data postgres:17-bookworm
+```
+
+That creates the container once. Later, use `docker start seatlock-postgres`. The
+credentials are for local development only.
 
 ```bash
 ./mvnw verify             # build and test
 ./mvnw spring-boot:run    # start on http://localhost:8080
 ```
 
-There are no endpoints yet, so a 404 is expected. `docker compose up` for the full
+Liquibase creates the tables on the first start. There are no endpoints yet, so a 404
+is expected. `docker compose up` for the full
 stack lands later in Phase 1.
 
 ## Results
