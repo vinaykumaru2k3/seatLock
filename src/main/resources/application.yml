@@ -9,3 +9,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+    # Close the database session when the service method returns, not after the JSON is written.
+    # Lazy loading outside a @Transactional service then fails loudly instead of quietly running queries.
+    open-in-view: false
+  liquibase:
+    # Changesets without a context always run. Changesets marked "context:dev" (the demo data)
+    # run only when a profile adds "dev" here, see application-dev.yml.
+    contexts: default

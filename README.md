@@ -8,8 +8,9 @@ interface.
 
 ## Status
 
-**Phase 1 in progress.** The application starts, connects to PostgreSQL, and creates the
-`venues`, `events` and `seats` tables through Liquibase. There are no endpoints yet.
+**Phase 1 in progress.** The application creates its tables through Liquibase and serves
+the read-only catalogue: a paged, filterable list of events and each event's seat map.
+Errors come back in one JSON shape (RFC 7807 problem details) with a stable `code`.
 This README will grow a dated results table as each phase lands.
 
 | Phase | Goal | Status |
@@ -60,13 +61,21 @@ credentials are for local development only. The tests don't use this database: t
 start a temporary PostgreSQL of their own, so they only need Docker to be running.
 
 ```bash
-./mvnw verify             # build and test
-./mvnw spring-boot:run    # start on http://localhost:8080
+./mvnw verify                                            # build and test
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev    # start on http://localhost:8080 with demo data
 ```
 
-Liquibase creates the tables on the first start. There are no endpoints yet, so a 404
-is expected. `docker compose up` for the full
-stack lands later in Phase 1.
+Liquibase creates the tables on the first start. The `dev` profile also loads demo data:
+3 venues, 6 events (one draft, one cancelled) and 100 seats per event. Without the
+profile, the tables start empty.
+
+| Endpoint | What it returns |
+| --- | --- |
+| `GET /api/v1/events?city=&from=&to=&page=0&size=20` | Published events, earliest first; `from`/`to` are ISO-8601 instants such as `2027-01-01T00:00:00Z`; `size` is at most 100 |
+| `GET /api/v1/events/{id}/seats` | Every seat of the event with its status and price; 404 for unknown or draft events |
+
+Try them in Swagger UI at http://localhost:8080/swagger-ui.html. `docker compose up`
+for the full stack lands later in Phase 1.
 
 ## Results
 

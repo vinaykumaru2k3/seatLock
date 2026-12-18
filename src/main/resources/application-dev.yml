@@ -1,0 +1,4 @@
+# Local development: ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+spring:
+  liquibase:
+    contexts: default,dev
